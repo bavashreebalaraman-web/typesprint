@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TypeSprint | Typing Speed Test</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        Type<span>Sprint</span>
+    </div>
+
+    <button id="themeBtn" onclick="toggleTheme()">
+        🌙 Dark Mode
+    </button>
+
+</header>
+
+
+<main class="container">
+
+    <section class="hero">
+
+        <h1>Typing Speed Test</h1>
+
+        <p>
+            Improve your typing speed,
+            accuracy, and confidence.
+        </p>
+
+    </section>
+
+
+    <!-- Test Settings -->
+
+    <section class="settings">
+
+        <div>
+
+            <label for="difficulty">
+                Difficulty
+            </label>
+
+            <select id="difficulty"
+                    onchange="resetTest()">
+
+                <option value="easy">
+                    Easy
+                </option>
+
+                <option value="medium">
+                    Medium
+                </option>
+
+                <option value="hard">
+                    Hard
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div>
+
+            <label for="duration">
+                Test Duration
+            </label>
+
+            <select id="duration"
+                    onchange="resetTest()">
+
+                <option value="30">
+                    30 Seconds
+                </option>
+
+                <option value="60" selected>
+                    60 Seconds
+                </option>
+
+                <option value="120">
+                    120 Seconds
+                </option>
+
+            </select>
+
+        </div>
+
+    </section>
+
+
+    <!-- Typing Area -->
+
+    <section class="typing-container">
+
+        <h2>Start Typing</h2>
+
+        <div class="paragraph-box">
+
+            <p id="paragraph">
+                Loading paragraph...
+            </p>
+
+        </div>
+
+
+        <textarea
+            id="typingInput"
+            placeholder="Start typing the paragraph here..."
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+        ></textarea>
+
+
+        <!-- Progress Bar -->
+
+        <div class="progress-container">
+
+            <div id="progressBar"></div>
+
+        </div>
+
+
+        <!-- Live Statistics -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+
+                <h3>Time Left</h3>
+
+                <p>
+                    <span id="time">60</span>s
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Typing Speed</h3>
+
+                <p>
+                    <span id="wpm">0</span>
+                    <small>WPM</small>
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Accuracy</h3>
+
+                <p id="accuracy">
+                    100%
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Mistakes</h3>
+
+                <p id="mistakes">
+                    0
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Buttons -->
+
+        <div class="buttons">
+
+            <button
+                class="btn-primary"
+                onclick="resetTest()">
+
+                Restart Test
+
+            </button>
+
+
+            <button
+                class="btn-secondary"
+                onclick="newParagraph()">
+
+                New Paragraph
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Final Results -->
+
+    <section
+        class="results-section"
+        id="resultsSection"
+        hidden
+    >
+
+        <h2>🎉 Test Completed!</h2>
+
+        <p class="result-subtitle">
+            Here is your typing performance.
+        </p>
+
+
+        <div class="result-grid">
+
+            <div class="result-card">
+
+                <h3>Typing Speed</h3>
+
+                <p id="finalWPM">
+                    0
+                </p>
+
+                <span>WPM</span>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <h3>Accuracy</h3>
+
+                <p id="finalAccuracy">
+                    0%
+                </p>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <h3>Mistakes</h3>
+
+                <p id="finalMistakes">
+                    0
+                </p>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <h3>Elapsed Time</h3>
+
+                <p id="elapsedTime">
+                    0s
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="btn-primary"
+            onclick="resetTest()">
+
+            Try Again
+
+        </button>
+
+    </section>
+
+
+    <!-- Previous Scores -->
+
+    <section class="history-section">
+
+        <div class="history-header">
+
+            <h2>📊 Previous Scores</h2>
+
+            <button
+                class="btn-secondary"
+                onclick="clearHistory()">
+
+                Clear History
+
+            </button>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+
+                        <th>WPM</th>
+
+                        <th>Accuracy</th>
+
+                        <th>Mistakes</th>
+
+                        <th>Time</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="historyTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <p>
+        © TypeSprint | Typing Speed Test
+    </p>
+
+</footer>
+
+
+<script src="scores.js"></script>
+
+</body>
+</html>
